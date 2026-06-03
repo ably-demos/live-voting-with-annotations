@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ably Live Voting — Live Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css?v=bc3e1732">
+</head>
+<body data-state="show-qr" data-view="presenter">
+  <div class="brand">
+    <span class="brand-text">Ably Live Voting</span>
+  </div>
+  <div id="app" class="presenter-app">
+    <!-- Session ID looks malformed (failed checksum) -->
+    <section class="view view-invalid-session">
+      <div class="presenter-center">
+        <h1 class="large">That session ID doesn't look right</h1>
+        <p class="large">Please double-check the URL.</p>
+      </div>
+    </section>
+
+    <!-- Live / Results -->
+    <section class="view view-live view-results">
+      <div class="presenter-center">
+        <h1 id="question"></h1>
+        <div id="chart" class="chart presenter-chart"></div>
+      </div>
+      <div id="vote-bubble-layer" class="bubble-layer"></div>
+    </section>
+
+    <!-- Suggesting -->
+    <section class="view view-suggesting">
+      <div class="suggest-stage">
+        <h1 id="suggest-question" class="suggest-question"></h1>
+        <div id="bubble-layer" class="bubble-layer"></div>
+      </div>
+    </section>
+
+    <!-- No active poll — the QR sidebar carries the visual; the main pane
+         just nudges late joiners towards it. -->
+    <section class="view view-show-qr">
+      <div class="presenter-center">
+        <h1 class="large">Scan to join the show →</h1>
+      </div>
+    </section>
+
+    <!-- Ended -->
+    <section class="view view-ended">
+      <div class="presenter-center">
+        <h1 class="large">That's all, folks!</h1>
+        <p class="large">Thanks for taking part.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Persistent QR sidebar — always visible while a show is running. -->
+  <aside class="presenter-qr-aside">
+    <canvas id="qr-canvas"></canvas>
+    <p class="qr-url-hint">No camera? Visit:</p>
+    <a id="presenter-qr-url" class="qr-url-hint qr-url"></a>
+  </aside>
+  <script type="module" src="/dist/presenter.js?v=cfe46e86"></script>
+</body>
+</html>

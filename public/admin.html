@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Ably Live Voting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css?v=bc3e1732">
+</head>
+<body data-state="manage" data-view="admin">
+  <div id="app">
+    <!-- Tab bar -->
+    <nav class="admin-tabs" role="tablist">
+      <button id="tab-manage" class="admin-tab active" role="tab" aria-selected="true" aria-controls="panel-manage">Manage Polls</button>
+      <button id="tab-show" class="admin-tab" role="tab" aria-selected="false" aria-controls="panel-show">Run Show</button>
+    </nav>
+
+    <!-- ======= Manage Polls ======= -->
+    <section id="panel-manage" class="view view-manage" role="tabpanel" aria-labelledby="tab-manage">
+      <div class="manage-layout">
+        <div class="manage-sidebar">
+          <h2>Shows</h2>
+          <ul id="show-list" class="show-list" role="listbox" tabindex="0"></ul>
+          <div class="manage-sidebar-actions">
+            <input id="new-show-name" type="text" placeholder="New show name" aria-label="New show name">
+            <button id="btn-add-show" class="btn-primary">Add Show</button>
+          </div>
+        </div>
+
+        <div class="manage-main" id="manage-main">
+          <p class="subtle">Select a show to edit its polls.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Run Show — Setup ======= -->
+    <section class="view view-setup" role="tabpanel" aria-labelledby="tab-show">
+      <div class="card">
+        <h1>Run a Show</h1>
+        <form id="setup-form">
+          <label for="show-select">Show</label>
+          <select id="show-select" required></select>
+          <button type="submit" id="btn-start-show">Start Show</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======= Run Show — Active ======= -->
+    <section class="view view-ready view-poll-open view-poll-closed view-show-qr" role="tabpanel" aria-labelledby="tab-show">
+      <div class="admin-layout">
+        <div class="admin-sidebar">
+          <div class="admin-info">
+            <p>Session: <strong id="session-display"></strong></p>
+            <p>Show: <strong id="show-display"></strong></p>
+            <p id="poll-progress"></p>
+          </div>
+
+          <div class="admin-controls">
+            <button id="btn-start" class="btn-primary hidden">Start Poll</button>
+            <button id="btn-close" class="btn-warning hidden">Close Voting</button>
+            <button id="btn-clear-poll" class="btn-primary hidden">Clear Poll</button>
+            <button id="btn-next" class="btn-primary hidden">Next Poll</button>
+            <button id="btn-clear-suggestions" class="btn-warning hidden">Clear Suggestions</button>
+            <hr>
+            <label for="jump-select">Jump to section</label>
+            <div class="jump-row">
+              <select id="jump-select" aria-label="Jump to section"></select>
+              <button id="btn-jump" class="btn-secondary">Go</button>
+            </div>
+            <hr>
+            <a id="presenter-link" class="btn-secondary" target="_blank" rel="noopener">Open Presenter</a>
+            <hr>
+            <button id="btn-end-show" class="btn-danger">End Show</button>
+          </div>
+        </div>
+
+        <div class="admin-main">
+          <h2 id="admin-question" class="admin-question">Ready to start</h2>
+          <div id="chart" class="chart"></div>
+          <p id="vote-count" class="vote-count"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/dist/admin.js?v=90cde3a7"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ably Live Voting — Vote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css?v=bc3e1732">
+</head>
+<body data-state="enter-name" data-view="voter">
+  <div class="brand">
+    <span class="brand-text">Ably Live Voting</span>
+  </div>
+  <div id="app">
+    <!-- No session in URL -->
+    <section class="view view-no-session">
+      <div class="card">
+        <h2>Welcome!</h2>
+        <p>Scan the QR code, or enter the full URL, to join in.</p>
+      </div>
+    </section>
+
+    <!-- Session ID looks malformed (failed checksum) -->
+    <section class="view view-invalid-session">
+      <div class="card">
+        <h2>Hmm, that doesn't look right</h2>
+        <p>That session ID doesn't look right — please double-check the URL or rescan the QR code.</p>
+      </div>
+    </section>
+
+    <!-- Enter Name -->
+    <section class="view view-enter-name">
+      <div class="card">
+        <h1>Join the vote</h1>
+        <p class="subtle">Session: <span id="session-name"></span></p>
+        <form id="name-form">
+          <label for="name-input">Pick a username</label>
+          <input id="name-input" type="text" placeholder="Your username" required autocomplete="off" autofocus>
+          <button type="submit" class="btn-primary">Join</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Waiting -->
+    <section class="view view-waiting">
+      <div class="card">
+        <h2>Hi, <span id="display-name"></span>!</h2>
+        <p class="pulse">Waiting for the next poll...</p>
+      </div>
+    </section>
+
+    <!-- Voting / Voted / Results (same DOM, different styling via state) -->
+    <section class="view view-voting view-voted view-results">
+      <div class="card wide">
+        <h2 id="question"></h2>
+        <div id="options" class="options-grid"></div>
+        <div id="chart" class="chart"></div>
+        <p id="status-text" class="subtle"></p>
+      </div>
+    </section>
+
+    <!-- Suggesting -->
+    <section class="view view-suggesting">
+      <div class="card wide">
+        <h2 id="suggest-question"></h2>
+        <form id="suggest-form" class="suggest-form">
+          <input id="suggest-input" type="text" maxlength="60" autocomplete="off" placeholder="Type a suggestion…">
+          <button type="submit" class="btn-primary">Submit</button>
+        </form>
+        <h3 id="my-suggestions-heading" class="my-suggestions-heading hidden">Your suggestions</h3>
+        <ul id="my-suggestions" class="my-suggestions"></ul>
+      </div>
+    </section>
+
+    <!-- Ended -->
+    <section class="view view-ended">
+      <div class="card">
+        <h2>That's all, folks!</h2>
+        <p>Thanks for taking part.</p>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/dist/voter.js?v=05d6c654"></script>
+</body>
+</html>
